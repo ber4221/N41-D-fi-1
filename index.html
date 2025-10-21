@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Consignes sonores – 8 cases (responsive)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      /* Base A4 portrait à 768 px de large (1 cm ≈ 36.57 px) */
+      --page-w: 768px;
+      --page-h: 1086px; /* 29.7/21 * 768 */
+      --scale: 1;
+    }
+
+    *{ box-sizing:border-box }
+    body{
+      margin:0; background:#f5f5f5;
+      min-height:100vh; display:flex; justify-content:center; align-items:flex-start;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    /* Image de fond (ta feuille avec les 8 cases colorées) */
+    .wrap{
+      position:relative;
+      width:95vw; max-width:var(--page-w);
+    }
+    .wrap img{
+      width:100%; display:block;
+      user-select:none; -webkit-user-drag:none;
+      aspect-ratio: var(--page-w) / var(--page-h);
+      object-fit: cover;
+    }
+
+    /* Conteneur des zones cliquables (échelle automatique) */
+    .zones{
+      position:absolute; top:0; left:0;
+      width:var(--page-w); height:var(--page-h);
+      transform-origin: top left;
+      transform: scale(var(--scale));
+      pointer-events: none;
+    }
+
+    .zone{
+      position:absolute; width:201px; height:208px;
+      cursor:pointer; touch-action: manipulation;
+      border-radius: 12px;
+      pointer-events: auto;
+      /* DEBUG : décommente pour voir les rectangles pendant le calage
+      outline: 2px dashed rgba(0,0,0,.35);
+      background: rgba(0,0,0,.06);
+      */
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="wrap">
+    <img src="fond-8-cases.jpg" alt="Feuille A4 avec 8 cases de couleur">
+
+    <div class="zones" id="zones">
+      <!-- Colonne gauche -->
+      <div class="zone" style="top:55px; left:146px;" onclick="play('son1.mp3')" aria-label="Case 1"></div>
+      <div class="zone" style="top:300px; left:146px;" onclick="play('son2.mp3')" aria-label="Case 2"></div>
+      <div class="zone" style="top:545px; left:146px;" onclick="play('son3.mp3')" aria-label="Case 3"></div>
+      <div class="zone" style="top:790px; left:146px;" onclick="play('son4.mp3')" aria-label="Case 4"></div>
+
+      <!-- Colonne droite -->
+      <div class="zone" style="top:55px; left:438px;" onclick="play('son5.mp3')" aria-label="Case 5"></div>
+      <div class="zone" style="top:300px; left:438px;" onclick="play('son6.mp3')" aria-label="Case 6"></div>
+      <div class="zone" style="top:545px; left:438px;" onclick="play('son7.mp3')" aria-label="Case 7"></div>
+      <div class="zone" style="top:790px; left:438px;" onclick="play('son8.mp3')" aria-label="Case 8"></div>
+    </div>
+  </div>
+
+  <script>
+    // 🔊 Lecteur audio unique (évite tout chevauchement)
+    const player = new Audio();
+    function play(file){
+      try{
+        player.pause();
+        player.currentTime = 0;
+        player.src = file;
+        player.play();
+      }catch(e){ console.error(e); }
+    }
+
+    // 📱 Mise à l’échelle automatique (mobile/ordi)
+    const BASE_W = 768;
+    function rescaleZones(){
+      const wrap = document.getElementById('wrap');
+      const w = wrap.clientWidth;
+      const s = w / BASE_W;
+      document.documentElement.style.setProperty('--scale', s);
+    }
+    window.addEventListener('load', rescaleZones);
+    window.addEventListener('resize', rescaleZones);
+  </script>
+</body>
+</html>
